@@ -1,0 +1,27 @@
+<%- include('../partials/head')%>
+    </head>
+
+    <body class="bg-gray-100 font-sans">
+        <%- include('../partials/header')%>
+            <main class=" container mx-auto bg-white shadow-lg p-8 mt-10 max-w-xl">
+
+                <h1 class="flex justify-center text-4xl mb-9 uppercase">
+                    <%= editing ?"Edit":"Add"%> Your Home</h1>
+
+                <form action="/host/<%=editing?'edit-home':'add-home'%>" method="POST" class="max-w-sm mx-auto">
+                    <input type="hidden" name="id" value="<%=editing?home.id:''%>" />
+                    <input type="text" name="houseName" value="<%=editing ?home.houseName:''%>" placeholder="Enter your house name" class="mb-5 uppercase bg-gray-100 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500
+                    block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-gray-400 dark:focus:ring-blue-500 dark:focus:border-blue-500">
+                    <input type="text" name="price" value="<%=editing ?home.price:''%>" placeholder="Price per night" class="mb-5 uppercase bg-gray-100 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-gray-400 dark:focus:ring-blue-500 dark:focus:border-blue-500">
+                    <input type="text" name="location" value="<%= editing ?home.location:''%>" placeholder="Enter your locatin" class="mb-5 bg-gray-100 border uppercase border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-gray-400 dark:focus:ring-blue-500 dark:focus:border-blue-500">
+                    <input type="text" name="rating" value="<%=editing ?home.rating:''%>" placeholder="Enter your rating" class="mb-5 bg-gray-100 border uppercase border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-gray-400 dark:focus:ring-blue-500 dark:focus:border-blue-500">
+                    <input type="text" name="photoUrl" value="<%=editing?home.photoUrl:'' %>" placeholder="ENTER YOUR PHOTOURL" class="mb-5 bg-gray-100 border  border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-gray-400 dark:focus:ring-blue-500 dark:focus:border-blue-500">
+                    <input type="submit" value=" <%= editing ?" Update ":"Add "%> Home" class="mb-5 bg-gray-100 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-900 dark:border-gray-600 dark:placeholder-gray-400 dark:text-gray-400 dark:focus:ring-blue-500 dark:focus:border-blue-500">
+
+                </form>
+
+            </main>
+
+    </body>
+
+    </meta>
